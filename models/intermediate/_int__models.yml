@@ -19,3 +19,16 @@ models:
                   - Checking or savings account
                   - Debt collection
                   - Money transfer, virtual currency, or money service
+  - name: int_complaint_history__products_remapped
+    description: Every status version from complaints_snapshot, with the same product fix as int_complaints__products_remapped. Prepaid cards are removed.
+    columns:
+      - name: product
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Credit card
+                  - Checking or savings account
+                  - Debt collection
+                  - Money transfer, virtual currency, or money service
